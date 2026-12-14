@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Number;
 
 class Taller extends Model
 {
@@ -69,6 +71,24 @@ class Taller extends Model
     {
         return Attribute::make(
             get: fn (): int => max(0, $this->cupo - ($this->inscripciones_count ?? $this->inscripciones()->count())),
+        );
+    }
+
+    protected function horario(): Attribute
+    {
+        return Attribute::make(
+            get: function (): string {
+                $inicio = Carbon::parse($this->hora_inicio);
+
+                return $inicio->format('H:i').' a '.$inicio->copy()->addMinutes($this->duracion_minutos)->format('H:i');
+            },
+        );
+    }
+
+    protected function precioFormateado(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => Number::currency((float) $this->precio, 'ARS', 'es_AR', 0),
         );
     }
 
