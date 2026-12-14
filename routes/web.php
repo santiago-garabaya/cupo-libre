@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\InscripcionController;
 use App\Http\Controllers\PaginaController;
+use App\Http\Controllers\TallerController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
@@ -12,6 +13,10 @@ Route::post('/talleres/{taller}/inscripciones', [InscripcionController::class, '
 Route::get('/contacto', [PaginaController::class, 'contacto'])->name('contacto');
 
 Route::prefix('gestion')->name('gestion.')->group(function (): void {
+    Route::resource('talleres', TallerController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ->parameters(['talleres' => 'taller']);
+
     Route::resource('talleres.inscripciones', InscripcionController::class)
         ->only(['index', 'destroy'])
         ->shallow()

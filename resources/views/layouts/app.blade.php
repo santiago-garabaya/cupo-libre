@@ -17,9 +17,7 @@
                 <a href="{{ route('inicio') }}" @class(['activo' => request()->routeIs('inicio')])>Inicio</a>
                 <a href="{{ route('talleres.index') }}" @class(['activo' => request()->routeIs('talleres.*')])>Talleres</a>
                 <a href="{{ route('contacto') }}" @class(['activo' => request()->routeIs('contacto')])>Contacto</a>
-                @if (Route::has('gestion.talleres.index'))
-                    <a href="{{ route('gestion.talleres.index') }}" @class(['activo' => request()->routeIs('gestion.*')])>Gestión</a>
-                @endif
+                <a href="{{ route('gestion.talleres.index') }}" @class(['activo' => request()->routeIs('gestion.*')])>Gestión</a>
             </nav>
         </div>
     </header>

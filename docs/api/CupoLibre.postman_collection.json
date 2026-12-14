@@ -1,0 +1,411 @@
+{
+  "info": {
+    "_postman_id": "c0e7b8a2-5d4f-4f0e-9a91-2f6b1d3c8e77",
+    "name": "CupoLibre API",
+    "description": "Colección de la API REST de CupoLibre. Cada request envía Accept: application/json; sin ese header los errores de validación vuelven como redirects 302 del formulario web. El POST de inscripción usa un email fijo (postman.nuevo@example.com): cambialo si repetís la corrida sin re-sembrar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Talleres",
+      "item": [
+        {
+          "name": "GET talleres → 200",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/talleres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET taller por id → 200",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET taller inexistente → 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/talleres/999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST crear taller → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Taller de prueba (Postman)\",\n  \"descripcion\": \"Taller creado desde la colección de Postman.\",\n  \"categoria\": \"Cerámica\",\n  \"docente_id\": {{docente_id}},\n  \"dia_semana\": \"Lunes\",\n  \"hora_inicio\": \"10:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 10,\n  \"precio\": 12000,\n  \"fecha_inicio\": \"2027-03-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST crear taller inválido → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT modificar taller → 200",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Fotografía urbana con celular (editado)\",\n  \"descripcion\": \"Taller modificado desde la colección de Postman.\",\n  \"categoria\": \"Fotografía\",\n  \"docente_id\": {{docente_id}},\n  \"dia_semana\": \"Martes\",\n  \"hora_inicio\": \"14:00\",\n  \"duracion_minutos\": 60,\n  \"cupo\": 8,\n  \"precio\": 9000,\n  \"fecha_inicio\": \"2027-03-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE taller con inscripciones → 409",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE taller sin inscripciones → 204",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_vacio_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_vacio_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inscripciones",
+      "item": [
+        {
+          "name": "POST inscribir alumno → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_alumno\": \"Alumno Postman\",\n  \"email\": \"postman.nuevo@example.com\",\n  \"telefono\": \"1145559999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_disponible_id}}/inscripciones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_disponible_id}}",
+                "inscripciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST inscribir email repetido → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_alumno\": \"Alumno Repetido\",\n  \"email\": \"alumno013@cupolibre.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_disponible_id}}/inscripciones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_disponible_id}}",
+                "inscripciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST inscribir en taller completo → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_alumno\": \"Alumno Sin Lugar\",\n  \"email\": \"completo@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_lleno_id}}/inscripciones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_lleno_id}}",
+                "inscripciones"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "docente_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "taller_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "taller_vacio_id",
+      "value": "15",
+      "type": "string"
+    },
+    {
+      "key": "taller_lleno_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "taller_disponible_id",
+      "value": "2",
+      "type": "string"
+    }
+  ]
+}

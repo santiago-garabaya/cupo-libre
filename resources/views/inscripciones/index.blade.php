@@ -4,9 +4,7 @@
 
 @section('contenido')
     <p class="volver">
-        @if (Route::has('gestion.talleres.index'))
-            <a href="{{ route('gestion.talleres.index') }}">← Gestión de talleres</a> ·
-        @endif
+        <a href="{{ route('gestion.talleres.index') }}">← Gestión de talleres</a> ·
         <a href="{{ route('talleres.show', $taller) }}">Ver el taller</a>
     </p>
 
