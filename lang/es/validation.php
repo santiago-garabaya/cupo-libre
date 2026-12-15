@@ -11,8 +11,13 @@ return [
     'in' => 'El valor seleccionado en :attribute no es válido.',
     'exists' => 'El valor seleccionado en :attribute no existe.',
     'unique' => 'El valor de :attribute ya está en uso.',
+    'image' => 'El archivo :attribute debe ser una imagen.',
+    'mimes' => 'El archivo :attribute debe ser de tipo: :values.',
+    'uploaded' => 'No se pudo subir :attribute.',
+    'file' => 'El archivo :attribute no es válido.',
 
     'max' => [
+        'file' => 'El archivo :attribute no puede superar los :max kilobytes.',
         'string' => 'El campo :attribute no puede superar los :max caracteres.',
     ],
 
@@ -38,5 +43,6 @@ return [
         'cupo' => 'cupo',
         'precio' => 'precio',
         'fecha_inicio' => 'fecha de inicio',
+        'imagen' => 'imagen',
     ],
 ];

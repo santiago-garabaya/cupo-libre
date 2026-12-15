@@ -60,6 +60,15 @@ return [
             'report' => false,
         ],
 
+        'talleres' => [
+            'driver' => 'local',
+            'root' => public_path('img/talleres'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/img/talleres',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
     ],
 
     /*

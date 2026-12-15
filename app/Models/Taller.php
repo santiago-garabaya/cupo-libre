@@ -32,6 +32,27 @@ class Taller extends Model
         'Sábado',
     ];
 
+    /**
+     * Fotos de los talleres seeded, asociadas a su id.
+     */
+    public const FOTOS = [
+        1 => '01-ceramica-inicial.jpg',
+        2 => '02-fotografia-urbana.jpg',
+        3 => '03-guitarra-criolla.jpg',
+        4 => '04-teatro-improv.jpg',
+        5 => '05-escritura-creativa.jpg',
+        6 => '06-pintura-oleo.jpg',
+        7 => '07-ceramica-avanzada.jpg',
+        8 => '08-laboratorio-digital.jpg',
+        9 => '09-coro-juvenil.jpg',
+        10 => '10-danza-contemporanea.jpg',
+        11 => '11-poesia.jpg',
+        12 => '12-dibujo-figura-humana.jpg',
+        13 => '13-escultura-arcilla.jpg',
+        14 => '14-retrato.jpg',
+        15 => '15-percusion-latam.jpg',
+    ];
+
     protected $table = 'talleres';
 
     protected $fillable = [
@@ -45,6 +66,11 @@ class Taller extends Model
         'cupo',
         'precio',
         'fecha_inicio',
+        'imagen_archivo',
+    ];
+
+    protected $hidden = [
+        'imagen_archivo',
     ];
 
     protected function casts(): array
@@ -89,6 +115,13 @@ class Taller extends Model
     {
         return Attribute::make(
             get: fn (): string => Number::currency((float) $this->precio, 'ARS', 'es_AR', 0),
+        );
+    }
+
+    protected function imagen(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => asset('img/talleres/'.($this->imagen_archivo ?: (self::FOTOS[$this->id ?? 0] ?? 'default.svg'))),
         );
     }
 

@@ -4,14 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('titulo', 'Centro cultural') · CupoLibre</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
 <body>
     <header class="sitio-header">
         <div class="contenedor header-interno">
             <a class="marca" href="{{ route('inicio') }}">
-                <span class="marca-punto" aria-hidden="true"></span>
-                CupoLibre
+                <span class="marca-texto">Cupo<span class="marca-libre">Libre</span></span>
             </a>
             <nav class="nav-principal" aria-label="Navegación principal">
                 <a href="{{ route('inicio') }}" @class(['activo' => request()->routeIs('inicio')])>Inicio</a>
@@ -51,5 +50,7 @@
             <p><a href="{{ route('contacto') }}">Contacto y ubicación</a></p>
         </div>
     </footer>
+
+    @stack('scripts')
 </body>
 </html>

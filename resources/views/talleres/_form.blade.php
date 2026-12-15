@@ -4,7 +4,7 @@
     $fechaInicio = old('fecha_inicio', $editando ? $taller->fecha_inicio->format('Y-m-d') : '');
 @endphp
 
-<form class="formulario formulario-taller" method="POST" action="{{ $editando ? route('gestion.talleres.update', $taller) : route('gestion.talleres.store') }}">
+<form class="formulario formulario-taller" method="POST" enctype="multipart/form-data" action="{{ $editando ? route('gestion.talleres.update', $taller) : route('gestion.talleres.store') }}">
     @csrf
     @if ($editando)
         @method('PUT')
@@ -24,6 +24,25 @@
         @error('descripcion')
             <p class="error">{{ $message }}</p>
         @enderror
+    </div>
+
+    <div class="campo campo-ancho">
+        <label for="imagen">Imagen</label>
+        <div class="campo-imagen">
+            <img class="vista-previa" src="{{ $editando ? $taller->imagen : asset('img/talleres/default.svg') }}" alt="" width="200" height="112">
+            <div class="campo-imagen-datos">
+                <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp">
+                <p class="ayuda">
+                    JPG, PNG o WebP de hasta 2 MB.
+                    @if ($editando)
+                        Si no se elige un archivo, se conserva la imagen actual.
+                    @endif
+                </p>
+                @error('imagen')
+                    <p class="error">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
     </div>
 
     <div class="campo">

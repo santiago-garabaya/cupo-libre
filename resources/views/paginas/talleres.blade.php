@@ -4,7 +4,6 @@
 
 @section('contenido')
     <header class="encabezado-seccion">
-        <p class="etiqueta">Programación</p>
         <h1>Talleres</h1>
         <p class="entrada">Filtrá por categoría para encontrar el taller que buscás.</p>
     </header>

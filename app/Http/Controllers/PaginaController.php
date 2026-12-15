@@ -9,9 +9,9 @@ use Illuminate\View\View;
 class PaginaController extends Controller
 {
     private const CONTACTO = [
-        'direccion' => 'Av. Siempre Viva 742, Buenos Aires',
-        'telefono' => '(011) 4555-0123',
-        'email' => 'hola@cupolibre.test',
+        'direccion' => 'Av. Corrientes 2039, CABA, Argentina',
+        'telefono' => '(+54 11) 5032-0076',
+        'email' => 'contacto@davinci.edu.ar',
         'horarios' => [
             'Lunes a viernes' => '09:00 a 20:00',
             'Sábados' => '09:00 a 13:00',
@@ -26,7 +26,30 @@ class PaginaController extends Controller
             ->limit(3)
             ->get();
 
-        return view('paginas.inicio', ['talleres' => $talleres]);
+        return view('paginas.inicio', [
+            'talleres' => $talleres,
+            'heroImagenes' => $this->imagenesHero(),
+        ]);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function imagenesHero(): array
+    {
+        $directorio = public_path('img/hero');
+
+        if (! is_dir($directorio)) {
+            return [];
+        }
+
+        $archivos = glob($directorio.'/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: [];
+        usort($archivos, 'strnatcasecmp');
+
+        return array_map(
+            fn (string $ruta): string => asset('img/hero/'.basename($ruta)),
+            $archivos,
+        );
     }
 
     public function talleres(Request $request): View

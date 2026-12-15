@@ -29,6 +29,7 @@ class StoreTallerRequest extends FormRequest
             'cupo' => ['required', 'integer', 'between:1,30'],
             'precio' => ['required', 'numeric', 'min:0'],
             'fecha_inicio' => ['required', 'date'],
+            'imagen' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

@@ -3,20 +3,49 @@
 @section('titulo', 'Inicio')
 
 @section('contenido')
-    <section class="hero">
-        <p class="etiqueta">Centro cultural</p>
-        <h1>Un lugar para aprender, crear y encontrarse</h1>
-        <p class="entrada">Talleres de cerámica, música, fotografía, teatro, literatura y artes plásticas. Grupos reducidos y docentes que acompañan cada proceso.</p>
-        <div class="acciones">
-            <a class="boton boton-primario" href="{{ route('talleres.index') }}">Ver talleres</a>
-            <a class="boton boton-secundario" href="{{ route('contacto') }}">Cómo llegar</a>
+    <section class="hero-carousel" data-carousel aria-label="Imágenes del centro cultural">
+        @if ($heroImagenes !== [])
+            <div class="hero-slides" aria-hidden="true">
+                @foreach ($heroImagenes as $index => $imagen)
+                    <img
+                        @class(['hero-slide', 'activa' => $index === 0])
+                        src="{{ $imagen }}"
+                        alt=""
+                        width="1600"
+                        height="900"
+                        @if ($index > 0) loading="lazy" @endif
+                    >
+                @endforeach
+            </div>
+        @endif
+
+        <div class="hero-contenido">
+            <h1>Aprendé. Creá. Encontrate.</h1>
+            <p class="entrada">Talleres de cerámica, música, fotografía, teatro, literatura y artes plásticas. Grupos reducidos y docentes que acompañan cada proceso.</p>
+            <div class="acciones">
+                <a class="boton boton-primario" href="{{ route('talleres.index') }}">Ver talleres</a>
+                <a class="boton boton-secundario" href="{{ route('contacto') }}">Cómo llegar</a>
+            </div>
         </div>
+
+        @if (count($heroImagenes) > 1)
+            <div class="hero-puntos" role="group" aria-label="Elegir imagen">
+                @foreach ($heroImagenes as $index => $imagen)
+                    <button
+                        type="button"
+                        @class(['hero-punto', 'activo' => $index === 0])
+                        data-indice="{{ $index }}"
+                        aria-label="Ver imagen {{ $index + 1 }} de {{ count($heroImagenes) }}"
+                        @if ($index === 0) aria-current="true" @endif
+                    ></button>
+                @endforeach
+            </div>
+        @endif
     </section>
 
     <section class="seccion">
         <div class="seccion-encabezado">
             <div>
-                <p class="etiqueta">Programación</p>
                 <h2>Talleres destacados</h2>
             </div>
             <a class="enlace" href="{{ route('talleres.index') }}">Ver todos</a>
@@ -48,3 +77,7 @@
         </article>
     </section>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/carousel.js') }}?v={{ filemtime(public_path('js/carousel.js')) }}" defer></script>
+@endpush

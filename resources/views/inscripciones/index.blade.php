@@ -9,7 +9,6 @@
     </p>
 
     <header class="encabezado-seccion">
-        <p class="etiqueta">Gestión</p>
         <h1>Inscriptos</h1>
         <p class="entrada">{{ $taller->nombre }} · {{ $inscripciones->count() }} de {{ $taller->cupo }} cupos ocupados</p>
     </header>
