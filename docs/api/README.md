@@ -119,6 +119,14 @@ Error de validación:
 }
 ```
 
+Recurso inexistente (`404`):
+
+```json
+{
+  "message": "Recurso no encontrado."
+}
+```
+
 ## Variables dinámicas
 
 El body de `POST inscribir alumno` usa un email fijo (`postman.nuevo@example.com`) para que la colección funcione igual en Postman y en Thunder Client. Si corrés la colección dos veces sin re-sembrar, ese request responde `422` por email repetido; cambiá el email en el body o reseedeá.

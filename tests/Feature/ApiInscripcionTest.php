@@ -108,6 +108,8 @@ class ApiInscripcionTest extends TestCase
         $this->postJson('/api/talleres/999999/inscripciones', [
             'nombre_alumno' => 'Alumno de Prueba',
             'email' => 'prueba@example.com',
-        ])->assertNotFound();
+        ])
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Recurso no encontrado.');
     }
 }

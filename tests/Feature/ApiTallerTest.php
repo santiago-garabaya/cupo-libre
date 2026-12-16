@@ -40,7 +40,9 @@ class ApiTallerTest extends TestCase
 
     public function test_un_taller_inexistente_responde_404(): void
     {
-        $this->getJson('/api/talleres/999999')->assertNotFound();
+        $this->getJson('/api/talleres/999999')
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Recurso no encontrado.');
     }
 
     public function test_un_alta_valida_responde_201(): void
