@@ -81,6 +81,12 @@ class ApiTallerTest extends TestCase
             ]);
     }
 
+    public function test_sin_accept_un_alta_invalida_redirige_con_302(): void
+    {
+        $this->post('/api/talleres', [])
+            ->assertStatus(302);
+    }
+
     public function test_una_edicion_valida_responde_200(): void
     {
         $taller = Taller::factory()->create(['nombre' => 'Nombre viejo']);

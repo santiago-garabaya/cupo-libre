@@ -51,6 +51,29 @@ class ApiInscripcionTest extends TestCase
         $this->assertSame(1, $taller->inscripciones()->count());
     }
 
+    public function test_un_email_puede_inscribirse_en_talleres_distintos(): void
+    {
+        $tallerUno = Taller::factory()->create(['cupo' => 5]);
+        $tallerDos = Taller::factory()->create(['cupo' => 5]);
+
+        foreach ([$tallerUno, $tallerDos] as $taller) {
+            $this->postJson("/api/talleres/{$taller->id}/inscripciones", [
+                'nombre_alumno' => 'Alumno Repetido',
+                'email' => 'repetido@example.com',
+            ])->assertCreated();
+        }
+
+        $this->assertDatabaseCount('inscripciones', 2);
+        $this->assertDatabaseHas('inscripciones', [
+            'taller_id' => $tallerUno->id,
+            'email' => 'repetido@example.com',
+        ]);
+        $this->assertDatabaseHas('inscripciones', [
+            'taller_id' => $tallerDos->id,
+            'email' => 'repetido@example.com',
+        ]);
+    }
+
     public function test_un_taller_completo_responde_422(): void
     {
         $taller = Taller::factory()->create(['cupo' => 1]);

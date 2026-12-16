@@ -31,18 +31,32 @@ class TallerSeeder extends Seeder
         ];
 
         $horas = ['10:00', '14:00', '18:00'];
+        $horasSabado = ['09:00', '10:00', '11:00'];
         $duraciones = [60, 90, 120];
         $dias = Taller::DIAS;
 
         foreach ($talleres as $indice => $datos) {
+            $posicionDia = $indice % count($dias);
+            $diaSemana = $dias[$posicionDia];
+            $duracion = $duraciones[$indice % count($duraciones)];
+
+            // La fecha de inicio se ajusta al día de la semana del taller.
+            $fechaInicio = now()->addDays(14 + $indice)->startOfDay();
+
+            while ($fechaInicio->isoWeekday() !== $posicionDia + 1) {
+                $fechaInicio->addDay();
+            }
+
             Taller::factory()->create([
                 ...$datos,
                 'docente_id' => $docentes[$indice % $docentes->count()]->id,
-                'dia_semana' => $dias[$indice % count($dias)],
-                'hora_inicio' => $horas[$indice % count($horas)],
-                'duracion_minutos' => $duraciones[$indice % count($duraciones)],
+                'dia_semana' => $diaSemana,
+                'hora_inicio' => $diaSemana === 'Sábado'
+                    ? $horasSabado[$indice % count($horasSabado)]
+                    : $horas[$indice % count($horas)],
+                'duracion_minutos' => $duracion,
                 'precio' => 8000 + ($indice * 1000),
-                'fecha_inicio' => now()->addDays(14 + $indice)->toDateString(),
+                'fecha_inicio' => $fechaInicio->toDateString(),
             ]);
         }
     }

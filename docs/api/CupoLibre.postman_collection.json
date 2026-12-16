@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "c0e7b8a2-5d4f-4f0e-9a91-2f6b1d3c8e77",
     "name": "CupoLibre API",
-    "description": "Colección de la API REST de CupoLibre. Cada request envía Accept: application/json; sin ese header los errores de validación vuelven como redirects 302 del formulario web. El POST de inscripción usa un email fijo (postman.nuevo@example.com): cambialo si repetís la corrida sin re-sembrar.",
+    "description": "Colección de la API REST de CupoLibre. Asume una base recién sembrada con migrate:fresh --seed (IDs determinísticos). Cada request envía Accept: application/json; sin ese header los errores de validación vuelven como redirects 302 del formulario web. La API no expone las imágenes de portada: se administran desde el ABM web. El POST de inscripción usa un email fijo (postman.nuevo@example.com): cambialo si repetís la corrida sin re-sembrar. La colección cubre las cuatro reglas de negocio: taller sin cupo, email repetido, cupo menor a los inscriptos y baja con inscriptos.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -177,7 +177,46 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Fotografía urbana con celular (editado)\",\n  \"descripcion\": \"Taller modificado desde la colección de Postman.\",\n  \"categoria\": \"Fotografía\",\n  \"docente_id\": {{docente_id}},\n  \"dia_semana\": \"Martes\",\n  \"hora_inicio\": \"14:00\",\n  \"duracion_minutos\": 60,\n  \"cupo\": 8,\n  \"precio\": 9000,\n  \"fecha_inicio\": \"2027-03-01\"\n}",
+              "raw": "{\n  \"nombre\": \"Fotografía urbana con celular (editado)\",\n  \"descripcion\": \"Taller modificado desde la colección de Postman.\",\n  \"categoria\": \"Fotografía\",\n  \"docente_id\": {{docente_id}},\n  \"dia_semana\": \"Martes\",\n  \"hora_inicio\": \"14:00\",\n  \"duracion_minutos\": 60,\n  \"cupo\": 8,\n  \"precio\": 9000,\n  \"fecha_inicio\": \"2027-03-02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/talleres/{{taller_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "talleres",
+                "{{taller_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT bajar cupo por debajo de inscriptos → 422",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Fotografía urbana con celular (editado)\",\n  \"descripcion\": \"Taller modificado desde la colección de Postman.\",\n  \"categoria\": \"Fotografía\",\n  \"docente_id\": {{docente_id}},\n  \"dia_semana\": \"Martes\",\n  \"hora_inicio\": \"14:00\",\n  \"duracion_minutos\": 60,\n  \"cupo\": 1,\n  \"precio\": 9000,\n  \"fecha_inicio\": \"2027-03-02\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

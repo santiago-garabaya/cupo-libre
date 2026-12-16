@@ -1,0 +1,39 @@
+erDiagram
+    DOCENTES {
+        bigint id PK "BIGINT UNSIGNED, autoincremental"
+        varchar nombre "VARCHAR(255), NOT NULL"
+        varchar email UK "VARCHAR(255), NOT NULL, UNIQUE"
+        varchar especialidad "VARCHAR(255), NOT NULL"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
+
+    TALLERES {
+        bigint id PK "BIGINT UNSIGNED, autoincremental"
+        bigint docente_id FK "BIGINT UNSIGNED, NOT NULL, FK docentes.id ON DELETE RESTRICT"
+        varchar nombre "VARCHAR(255), NOT NULL"
+        text descripcion "TEXT, NULL"
+        varchar categoria "VARCHAR(255), NOT NULL"
+        varchar dia_semana "VARCHAR(255), NOT NULL"
+        time hora_inicio "TIME, NOT NULL"
+        smallint duracion_minutos "SMALLINT UNSIGNED, NOT NULL, 30 a 240"
+        tinyint cupo "TINYINT UNSIGNED, NOT NULL, 1 a 30"
+        decimal precio "DECIMAL(10,2), NOT NULL, mayor o igual a 0"
+        date fecha_inicio "DATE, NOT NULL"
+        varchar imagen_archivo "VARCHAR(255), NULL, ruta relativa bajo public/img/talleres"
+        timestamp created_at "NULL"
+        timestamp updated_at "NULL"
+    }
+
+    INSCRIPCIONES {
+        bigint id PK "BIGINT UNSIGNED, autoincremental"
+        bigint taller_id FK "BIGINT UNSIGNED, NOT NULL, FK talleres.id ON DELETE RESTRICT"
+        varchar nombre_alumno "VARCHAR(255), NOT NULL"
+        varchar email "VARCHAR(255), NOT NULL, parte de UNIQUE(taller_id, email)"
+        varchar telefono "VARCHAR(255), NULL"
+        timestamp created_at "NULL, fecha de inscripcion"
+        timestamp updated_at "NULL"
+    }
+
+    DOCENTES ||--o{ TALLERES : "dicta"
+    TALLERES ||--o{ INSCRIPCIONES : "recibe"

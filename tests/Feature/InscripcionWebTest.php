@@ -50,6 +50,29 @@ class InscripcionWebTest extends TestCase
         $this->assertSame(1, $taller->inscripciones()->where('email', 'repetido@example.com')->count());
     }
 
+    public function test_un_email_puede_inscribirse_en_talleres_distintos(): void
+    {
+        $tallerUno = Taller::factory()->create(['cupo' => 5]);
+        $tallerDos = Taller::factory()->create(['cupo' => 5]);
+
+        foreach ([$tallerUno, $tallerDos] as $taller) {
+            $this->post(route('talleres.inscripciones.store', $taller), [
+                'nombre_alumno' => 'Alumno Repetido',
+                'email' => 'repetido@example.com',
+            ])->assertRedirect(route('talleres.show', $taller));
+        }
+
+        $this->assertDatabaseCount('inscripciones', 2);
+        $this->assertDatabaseHas('inscripciones', [
+            'taller_id' => $tallerUno->id,
+            'email' => 'repetido@example.com',
+        ]);
+        $this->assertDatabaseHas('inscripciones', [
+            'taller_id' => $tallerDos->id,
+            'email' => 'repetido@example.com',
+        ]);
+    }
+
     public function test_un_taller_completo_no_acepta_inscripciones(): void
     {
         $taller = Taller::factory()->create(['cupo' => 1]);
