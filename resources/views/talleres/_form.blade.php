@@ -29,9 +29,9 @@
     <div class="campo campo-ancho">
         <label for="imagen">Imagen</label>
         <div class="campo-imagen">
-            <img class="vista-previa" src="{{ $editando ? $taller->imagen : asset('img/talleres/default.svg') }}" alt="" width="200" height="112">
+            <img class="vista-previa" data-imagen-preview src="{{ $editando ? $taller->imagen : asset('img/talleres/default.svg') }}" alt="" width="200" height="112">
             <div class="campo-imagen-datos">
-                <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp">
+                <input id="imagen" name="imagen" type="file" data-imagen-input accept="image/jpeg,image/png,image/webp">
                 <p class="ayuda">
                     JPG, PNG o WebP de hasta 2 MB.
                     @if ($editando)
@@ -129,3 +129,7 @@
         <a class="boton boton-texto" href="{{ route('gestion.talleres.index') }}">Cancelar</a>
     </div>
 </form>
+
+@push('scripts')
+    <script src="{{ asset('js/imagen-preview.js') }}?v={{ filemtime(public_path('js/imagen-preview.js')) }}" defer></script>
+@endpush
